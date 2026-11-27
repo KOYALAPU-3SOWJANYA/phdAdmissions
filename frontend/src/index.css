@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme 1: Royal Navy + White + Gold */
+@layer base {
+  :root {
+    --background: 220 45% 97%; /* #F5F7FB */
+    --foreground: 215 28% 17%; /* #1F2937 */
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+    --primary: 217 60% 20%; /* #142B50 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 76% 48%; /* #1D4ED8 */
+    --secondary-foreground: 0 0% 100%;
+    --accent: 40 63% 57%; /* #D6A84B */
+    --accent-foreground: 217 60% 15%;
+    --muted: 220 30% 94%;
+    --muted-foreground: 215 14% 40%;
+    --destructive: 0 72% 51%; /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 88%;
+    --input: 220 20% 84%;
+    --ring: 224 76% 48%;
+    --radius: 0.6rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* keeps anchored sections clear of the sticky header */
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-2xl font-semibold text-navy;
+  }
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-700;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
