@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str = ""
     SMTP_FROM: str = "admissions@university.edu"
     SMTP_TLS: bool = True
+    # Resend email API
+    RESEND_API_KEY: str = ""
+    RESEND_FROM_EMAIL: str = "onboarding@resend.dev"
 
     PAYMENT_PROVIDER: str = "mock"
     RAZORPAY_KEY_ID: str = ""
